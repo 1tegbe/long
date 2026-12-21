@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy: #03103d;
+  --color-navy-soft: #061852;
+  --color-navy-card: #081b5b;
+  --color-primary: #0047ff;
+  --color-primary-hover: #0039d4;
+  --color-accent-light: #60a5fa;
+  --color-white: #ffffff;
+  --color-light-bg: #f4f7fc;
+  --color-secondary-text: #5b6785;
+  --color-border-light: #dce3f2;
+  --color-border-dark: rgba(255, 255, 255, 0.12);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--color-navy);
+  --color-navy-soft: var(--color-navy-soft);
+  --color-navy-card: var(--color-navy-card);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-light-bg: var(--color-light-bg);
+  --color-secondary-text: var(--color-secondary-text);
+  --color-border-light: var(--color-border-light);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Cobalt-to-midnight royal blue gradient with subtle architectural grid */
+.bg-hero-grid {
+  background-color: #03103d;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(0, 71, 255, 0.65), rgba(4, 27, 110, 0.55) 45%, rgba(2, 14, 56, 0.95) 85%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+.shadow-card-light {
+  box-shadow: 0 12px 32px -12px rgba(3, 16, 61, 0.1);
+}
+
+.shadow-card-dark {
+  box-shadow: 0 24px 54px -16px rgba(2, 12, 48, 0.6);
 }
