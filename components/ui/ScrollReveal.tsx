@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { ArrowUp } from "lucide-react";
 import {
   AnimatePresence,
@@ -9,6 +15,28 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+
+function subscribeDesktop(callback: () => void) {
+  const mql = window.matchMedia("(min-width: 1024px)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia("(min-width: 1024px)").matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
+
+export function useIsDesktop() {
+  return useSyncExternalStore(
+    subscribeDesktop,
+    getDesktopSnapshot,
+    getServerSnapshot
+  );
+}
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -23,6 +51,12 @@ export function ScrollReveal({
   yOffset = 24,
   className,
 }: ScrollRevealProps) {
+  const isDesktop = useIsDesktop();
+
+  if (!isDesktop) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
@@ -47,6 +81,7 @@ export function ScrollFloat({
   offset = 24,
   className,
 }: ScrollFloatProps) {
+  const isDesktop = useIsDesktop();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -57,7 +92,11 @@ export function ScrollFloat({
   const y = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.5 });
 
   return (
-    <motion.div ref={ref} style={{ y }} className={className}>
+    <motion.div
+      ref={ref}
+      style={isDesktop ? { y } : undefined}
+      className={className}
+    >
       {children}
     </motion.div>
   );
@@ -74,7 +113,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX, transformOrigin: "left" }}
-      className="fixed top-0 left-0 right-0 z-40 h-[3px] bg-gradient-to-r from-[#0047FF] via-[#60A5FA] to-[#0047FF] pointer-events-none"
+      className="hidden lg:block fixed top-0 left-0 right-0 z-40 h-[3px] bg-gradient-to-r from-[#0047FF] via-[#60A5FA] to-[#0047FF] pointer-events-none"
       aria-hidden="true"
     />
   );
@@ -103,7 +142,7 @@ export function FloatingScrollTop() {
           whileHover={{ y: -3 }}
           transition={{ duration: 0.22 }}
           aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full bg-[#0047FF] text-white shadow-lg shadow-[#0047FF]/35 hover:bg-[#0039D4] flex items-center justify-center cursor-pointer border border-white/20"
+          className="hidden lg:flex fixed bottom-6 right-6 z-40 h-11 w-11 rounded-full bg-[#0047FF] text-white shadow-lg shadow-[#0047FF]/35 hover:bg-[#0039D4] items-center justify-center cursor-pointer border border-white/20"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

@@ -5,10 +5,11 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-
+import { useIsDesktop } from "@/components/ui/ScrollReveal";
 import { SITE_CONFIG } from "@/data/site";
 
 export function Hero() {
+  const isDesktop = useIsDesktop();
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -69,14 +70,14 @@ export function Hero() {
         </motion.div>
 
         <motion.div
-          style={{ y: floatY }}
+          style={isDesktop ? { y: floatY } : undefined}
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
           className="mt-14 sm:mt-16 max-w-5xl mx-auto"
         >
           <motion.div
-            animate={{ y: [0, -8, 0] }}
+            animate={isDesktop ? { y: [0, -8, 0] } : undefined}
             transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
             className="rounded-2xl border border-white/15 bg-[#081B5B]/80 p-2 sm:p-3 shadow-card-dark"
           >
