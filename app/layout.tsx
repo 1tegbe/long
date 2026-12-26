@@ -28,11 +28,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-white text-[#03103D]">
+      <body className="min-h-full flex flex-col bg-[#03103D] text-[#03103D] overflow-x-clip">
         <PageLoader />
         <ScrollProgressBar />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 bg-white overflow-x-clip">{children}</main>
         <Footer />
         <FloatingScrollTop />
       </body>

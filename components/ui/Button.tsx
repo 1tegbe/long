@@ -15,6 +15,7 @@ interface BaseButtonProps {
 
 interface LinkButtonProps extends BaseButtonProps {
   href: string;
+  external?: boolean;
   onClick?: never;
   type?: never;
   disabled?: never;
@@ -66,6 +67,19 @@ export function Button(props: ButtonProps) {
   );
 
   if ("href" in props && props.href) {
+    if (props.external) {
+      return (
+        <a
+          href={props.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes}
+        >
+          {children}
+        </a>
+      );
+    }
+
     return (
       <Link href={props.href} className={classes}>
         {children}

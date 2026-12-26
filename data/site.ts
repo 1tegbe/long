@@ -5,6 +5,8 @@ export const SITE_CONFIG = {
   phone: "+2348077336159",
   secondaryPhone: "+2348084450234",
   location: "Nigeria",
+  instagramUrl: "https://www.instagram.com/long.tech/",
+  instagramHandle: "@long.tech",
   ctaPrimary: "Start a Project",
   ctaSecondary: "Explore Products",
   copyrightYear: "2026",

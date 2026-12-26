@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { PRODUCTS, type ProductItem } from "@/data/products";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -16,7 +16,7 @@ export function ProductShowcase({
   showViewAll = true,
 }: ProductShowcaseProps) {
   return (
-    <section className="py-16 sm:py-24 bg-[#F4F7FC]">
+    <section className="py-16 sm:py-24 bg-pattern-light">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <SectionHeading
@@ -87,15 +87,29 @@ export function ProductShowcase({
                   </ul>
                 </div>
 
-                <Button
-                  href={`/contact?product=${encodeURIComponent(product.title)}`}
-                  variant="secondary"
-                  size="md"
-                  fullWidth
-                >
-                  Request Product Demo
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                <div className="flex flex-col gap-2.5">
+                  {product.demoUrl && (
+                    <Button
+                      href={product.demoUrl}
+                      external
+                      variant="primary"
+                      size="md"
+                      fullWidth
+                    >
+                      View Live Demo
+                      <ExternalLink className="h-4 w-4" />
+                    </Button>
+                  )}
+                  <Button
+                    href={`/contact?product=${encodeURIComponent(product.title)}`}
+                    variant={product.demoUrl ? "outline-light" : "secondary"}
+                    size="md"
+                    fullWidth
+                  >
+                    Request Product Demo
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
                 </Card>
               </ScrollReveal>

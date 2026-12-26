@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+
 import { SITE_CONFIG } from "@/data/site";
 
 export function Hero() {
@@ -21,6 +22,7 @@ export function Hero() {
       ref={heroRef}
       className="bg-hero-grid text-white relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28"
     >
+     
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -33,7 +35,7 @@ export function Hero() {
             <span>{SITE_CONFIG.brandTagline}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+          <h1 className="text-[2.1rem] sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] break-words">
             Engineering{" "}
             <span className="text-[#60A5FA]">High-Converting</span> Digital
             Products &amp; Web{" "}

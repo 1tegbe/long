@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { PRODUCTS, type ProductItem } from "@/data/products";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -92,15 +92,29 @@ export function ProductsCatalog() {
                   </ul>
                 </div>
 
-                <Button
-                  href={`/contact?product=${encodeURIComponent(product.title)}`}
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                >
-                  Inquire About This Product
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  {product.demoUrl && (
+                    <Button
+                      href={product.demoUrl}
+                      external
+                      variant="primary"
+                      size="lg"
+                      fullWidth
+                    >
+                      View Live Demo
+                      <ExternalLink className="h-4 w-4" />
+                    </Button>
+                  )}
+                  <Button
+                    href={`/contact?product=${encodeURIComponent(product.title)}`}
+                    variant={product.demoUrl ? "outline-light" : "primary"}
+                    size="lg"
+                    fullWidth
+                  >
+                    Inquire About This Product
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             </Card>
           ))}

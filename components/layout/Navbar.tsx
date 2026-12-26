@@ -21,9 +21,9 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 w-full bg-[#03103D]/95 backdrop-blur-md border-b border-white/12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-          <Link href="/" className="shrink-0">
+      <header className="sticky top-2.5 lg:top-0 z-30 mx-3 lg:mx-0 rounded-full lg:rounded-none bg-[#03103D]/95 backdrop-blur-md border border-white/15 lg:border-x-0 lg:border-t-0 lg:border-b lg:border-white/12 shadow-lg shadow-[#03103D]/40 lg:shadow-none transition-all">
+        <div className="mx-auto max-w-7xl px-3.5 sm:px-5 lg:px-8 h-14 sm:h-16 lg:h-18 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+          <Link href="/" className="shrink-0 min-w-0">
             <BrandLogo theme="dark" />
           </Link>
 
@@ -64,7 +64,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-white/85 hover:text-white hover:bg-white/10 transition-colors"
+            className="lg:hidden inline-flex items-center justify-center p-2.5 rounded-full bg-white/10 text-white/90 hover:text-white hover:bg-white/15 transition-colors"
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
           >

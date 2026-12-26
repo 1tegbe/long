@@ -23,7 +23,7 @@ const ICON_MAP: Record<FeatureItem["iconName"], LucideIcon> = {
 
 export function FeaturesSection() {
   return (
-    <section className="py-16 sm:py-24 bg-[#F4F7FC]">
+    <section className="py-16 sm:py-24 bg-pattern-light">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Why Partner With Us"

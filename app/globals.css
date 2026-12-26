@@ -28,23 +28,35 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  background-color: var(--color-white);
+  background-color: var(--color-navy);
   color: var(--color-navy);
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Cobalt-to-midnight royal blue gradient with subtle architectural grid */
+/* Cobalt-to-midnight royal blue gradient with dot-matrix + architectural grid pattern */
 .bg-hero-grid {
   background-color: #03103d;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(0, 71, 255, 0.65), rgba(4, 27, 110, 0.55) 45%, rgba(2, 14, 56, 0.95) 85%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+    radial-gradient(rgba(147, 197, 253, 0.18) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 48px 48px, 48px 48px;
+}
+
+/* Subtle dot-matrix pattern for light sections */
+.bg-pattern-light {
+  background-color: #f4f7fc;
+  background-image:
+    radial-gradient(rgba(0, 71, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to right, rgba(3, 16, 61, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(3, 16, 61, 0.025) 1px, transparent 1px);
+  background-size: 24px 24px, 72px 72px, 72px 72px;
 }
 
 .shadow-card-light {

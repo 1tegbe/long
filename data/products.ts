@@ -8,34 +8,37 @@ export interface ProductItem {
   badge: string;
   image: string;
   imageAlt: string;
+  demoUrl?: string;
   featured: boolean;
 }
 
 export const PRODUCTS: ProductItem[] = [
   {
     id: "prod-1",
-    slug: "longtech-agency-suite",
-    title: "Longtech Agency Suite",
+    slug: "harbourcrest-hotel-platform",
+    title: "Harbourcrest Hotel Platform",
     category: "Web Platform",
     shortDescription:
-      "A high-contrast corporate web platform with modular landing pages, structured product galleries, and conversion-ready lead capture.",
-    specs: ["Next.js App Router", "Responsive Grid", "99+ Lighthouse Target"],
+      "Bespoke hospitality and room-booking web experience for Port Harcourt's Harbourcrest Hotel, featuring editorial serif typography, curated room galleries, and instant stay reservation flows.",
+    specs: ["Hospitality UI", "Room Booking Flow", "Responsive Mac & Mobile"],
     badge: "Featured",
-    image: "/images/mockup-agency-laptop.jpg",
-    imageAlt: "MacBook Pro frontal mockup displaying Longtech Agency Suite",
+    image: "/images/mockup-harbourcrest.jpg",
+    imageAlt: "MacBook Pro and iPhone displaying Harbourcrest Hotel website",
+    demoUrl: "https://hotellongtech.vercel.app/",
     featured: true,
   },
   {
     id: "prod-2",
-    slug: "longtech-commerce-pro",
-    title: "Longtech Commerce Pro",
+    slug: "cartnest-ecommerce-storefront",
+    title: "CartNest E-Commerce Storefront",
     category: "Commerce",
     shortDescription:
-      "Conversion-focused digital storefront featuring consistent product ratios, specification cards, and streamlined inquiry and checkout workflows.",
-    specs: ["Catalog Filtering", "Mobile-First Checkout", "SEO Structured"],
+      "Multi-department Nigerian e-commerce platform priced in Naira, featuring live category search, promotional discount badges, saved wishlists, and responsive cart checkout.",
+    specs: ["Prices in Naira", "Department Filtering", "Wishlist & Cart"],
     badge: "Popular",
-    image: "/images/mockup-commerce.jpg",
-    imageAlt: "MacBook Pro and iPhone displaying Longtech Commerce Pro storefront",
+    image: "/images/mockup-cartnest.jpg",
+    imageAlt: "MacBook Pro and iPhone displaying CartNest E-Commerce Storefront",
+    demoUrl: "https://e-commerce-shop-topaz.vercel.app/",
     featured: true,
   },
   {

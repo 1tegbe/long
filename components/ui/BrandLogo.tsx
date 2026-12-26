@@ -15,7 +15,7 @@ export function BrandLogo({
 }: BrandLogoProps) {
   return (
     <div className={cn("inline-flex items-center gap-3", className)}>
-      <div className="relative h-10 w-10 rounded-xl bg-white p-1 shadow-sm overflow-hidden shrink-0">
+      <div className="relative h-9 w-9 lg:h-10 lg:w-10 rounded-full lg:rounded-xl bg-white p-1 shadow-sm overflow-hidden shrink-0">
         <Image
           src="/images/longtech-logo.jpg"
           alt={`${SITE_CONFIG.brandName} logo`}
